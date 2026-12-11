@@ -5,6 +5,10 @@ function App() {
   const [amount, setAmount] = useState('')
   const [interestRate, setInterestRate] = useState('')
   const [tenure, setTenure] = useState('')
+  const [result, setResult] = useState<{
+    monthlyEMI: number
+    totalInterest: number
+  } | null>(null)
 
   const handleCalculate = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -15,7 +19,7 @@ function App() {
     const monthlyEMI = calculateEMI(principal, rate, tenureMonths)
     const totalInterest = calculateTotalInterest(principal, rate, tenureMonths)
 
-    console.log({ monthlyEMI, totalInterest })
+    setResult({ monthlyEMI, totalInterest })
   }
 
   return (
@@ -51,6 +55,12 @@ function App() {
         </div>
         <button type="submit">Calculate</button>
       </form>
+      {result && (
+        <div>
+          <p>Monthly EMI: {result.monthlyEMI.toFixed(2)}</p>
+          <p>Total Interest: {result.totalInterest.toFixed(2)}</p>
+        </div>
+      )}
     </main>
   )
 }
