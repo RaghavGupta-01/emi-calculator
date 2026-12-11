@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { calculateEMI, calculateTotalInterest } from './calculateInterest'
 
 function App() {
   const [amount, setAmount] = useState('')
@@ -7,7 +8,14 @@ function App() {
 
   const handleCalculate = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-    console.log({ amount, interestRate, tenure })
+    const principal = Number(amount)
+    const rate = Number(interestRate)
+    const tenureMonths = Number(tenure)
+
+    const monthlyEMI = calculateEMI(principal, rate, tenureMonths)
+    const totalInterest = calculateTotalInterest(principal, rate, tenureMonths)
+
+    console.log({ monthlyEMI, totalInterest })
   }
 
   return (
