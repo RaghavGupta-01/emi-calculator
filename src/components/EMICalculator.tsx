@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { calculateEMI, calculateTotalInterest } from '../calculateInterest'
+import { validateEmiForm, type EmiFormErrors } from '../emiValidation'
 
 export function EMICalculator() {
   const [amount, setAmount] = useState('');
   const [interestRate, setInterestRate] = useState('');
   const [tenure, setTenure] = useState('');
+  const [errors, setErrors] = useState<EmiFormErrors>({});
   const [result, setResult] = useState<{
     monthlyEMI: number;
     totalInterest: number;
@@ -12,10 +14,18 @@ export function EMICalculator() {
 
   const handleCalculate = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const principal = Number(amount);
-    const rate = Number(interestRate);
-    const tenureMonths = Number(tenure);
+    const principal = parseFloat(amount);
+    const rate = parseFloat(interestRate);
+    const tenureMonths = parseFloat(tenure);
 
+    const validationErrors = validateEmiForm(principal, rate, tenureMonths);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setResult(null);
+      return;
+    }
+
+    setErrors({});
     const monthlyEMI = calculateEMI(principal, rate, tenureMonths);
     const totalInterest = calculateTotalInterest(principal, rate, tenureMonths);
 
@@ -24,7 +34,7 @@ export function EMICalculator() {
 
   return (
     <section>
-      <form onSubmit={handleCalculate}>
+      <form onSubmit={handleCalculate} noValidate>
         <div>
           <label htmlFor="amount">Amount</label>
           <input
@@ -33,6 +43,7 @@ export function EMICalculator() {
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
           />
+          {errors.principal && <p className="error">{errors.principal}</p>}
         </div>
         <div>
           <label htmlFor="interest-rate">Interest Rate (%)</label>
@@ -42,6 +53,7 @@ export function EMICalculator() {
             value={interestRate}
             onChange={(e) => setInterestRate(e.target.value)}
           />
+          {errors.annualRate && <p className="error">{errors.annualRate}</p>}
         </div>
         <div>
           <label htmlFor="tenure">Tenure (months)</label>
@@ -51,6 +63,7 @@ export function EMICalculator() {
             value={tenure}
             onChange={(e) => setTenure(e.target.value)}
           />
+          {errors.tenureMonths && <p className="error">{errors.tenureMonths}</p>}
         </div>
         <button type="submit">Calculate</button>
       </form>

@@ -19,8 +19,8 @@ export function validateEmiForm(
     errors.annualRate = 'Interest rate must be between 0 and 100'
   }
 
-  if (!Number.isFinite(tenureMonths) || tenureMonths <= 0) {
-    errors.tenureMonths = 'Loan tenure must be greater than zero'
+  if (!Number.isInteger(tenureMonths) || tenureMonths <= 0) {
+    errors.tenureMonths = 'Loan tenure must be a positive whole number'
   }
 
   return errors
