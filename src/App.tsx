@@ -1,7 +1,48 @@
+import { useState } from 'react'
+
 function App() {
+  const [amount, setAmount] = useState('')
+  const [interestRate, setInterestRate] = useState('')
+  const [tenure, setTenure] = useState('')
+
+  const handleCalculate = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    console.log({ amount, interestRate, tenure })
+  }
+
   return (
     <main>
       <h1>EMI Calculator</h1>
+      <form onSubmit={handleCalculate}>
+        <div>
+          <label htmlFor="amount">Amount</label>
+          <input
+            id="amount"
+            type="number"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="interest-rate">Interest Rate (%)</label>
+          <input
+            id="interest-rate"
+            type="number"
+            value={interestRate}
+            onChange={(e) => setInterestRate(e.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="tenure">Tenure (months)</label>
+          <input
+            id="tenure"
+            type="number"
+            value={tenure}
+            onChange={(e) => setTenure(e.target.value)}
+          />
+        </div>
+        <button type="submit">Calculate</button>
+      </form>
     </main>
   )
 }
